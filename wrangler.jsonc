@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "callie",
+  "compatibility_date": "2026-11-01",
+  // Static site: everything in ./public is served as Workers static assets.
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "callie.manuelalferez.com", "custom_domain": true }]
+}

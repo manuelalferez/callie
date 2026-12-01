@@ -37,6 +37,21 @@ Visit [callie.manuelalferez.com](https://callie.manuelalferez.com) to start usin
   - All friend data is saved locally in your browser
   - No account or login required
 
+## Development and deploy
+
+Callie is a single static page (`public/index.html`) served by [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) at `callie.manuelalferez.com`. It needs no environment variables, API keys or database.
+
+```sh
+npm install
+npm run dev      # local preview at http://localhost:8787
+```
+
+Every push to `main` deploys through GitHub Actions (`.github/workflows/deploy.yml`, using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets). To deploy by hand from an up-to-date `main`:
+
+```sh
+CLOUDFLARE_ACCOUNT_ID=ac40328696a5541f4af4d29417fe6542 npm run deploy
+```
+
 ## License
 
 This project is licensed under MIT-NC - see the [LICENSE.md](LICENSE.md) file for details. Commercial use is not permitted without explicit permission.
